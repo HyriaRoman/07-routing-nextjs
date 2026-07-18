@@ -5,7 +5,7 @@ import { useDebouncedCallback } from "use-debounce";
 import { useQuery } from "@tanstack/react-query";
 
 import { fetchNotes } from "@/lib/api";
-import type { Note } from "@/types/note";
+import type { Note, NoteTag } from "@/types/note";
 
 import SearchBox from "@/components/SearchBox/SearchBox";
 import Pagination from "@/components/Pagination/Pagination";
@@ -16,6 +16,7 @@ import Loader from "@/components/Loader/Loader";
 import ErrorMessage from "@/components/ErrorMessage/ErrorMessage";
 
 import css from "./Notes.module.css";
+import { useParams } from "next/navigation";
 
 interface NotesResponse {
   notes: Note[];
@@ -23,13 +24,16 @@ interface NotesResponse {
 }
 
 export default function Notes() {
+  const { slug } = useParams<{ slug: string[] }>();
   const [query, setQuery] = useState<string>("");
   const [page, setCurrentPage] = useState<number>(1);
 
+  const tag = slug[0] === 'all' ? null : slug[0] as NoteTag;
+
   const { data, isLoading, isError } = useQuery<NotesResponse>({
-    queryKey: ["notes", query, page],
+    queryKey: ["notes", query, page, tag],
     queryFn: async () => {
-      return await fetchNotes(query, page);
+      return await fetchNotes(query, page, tag);
     },
     placeholderData: (previousData) => previousData,
     refetchOnMount: false,

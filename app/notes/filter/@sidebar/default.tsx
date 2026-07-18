@@ -7,7 +7,7 @@ export default function SidebarDefault() {
     <ul className={css.menuList}>
       {/* список тегів */}
       <li className={css.menuItem}>
-        <a href={`/notes/filter/All`} className={css.menuLink}>
+        <a href={`/notes/filter/all`} className={css.menuLink}>
           All notes
         </a>
       </li>
