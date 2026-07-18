@@ -20,9 +20,9 @@ interface NotehubFetchResponse {
 export async function fetchNotes(
   query: string,
   page: number,
-  tag?: NoteTag | null
+  tag?: NoteTag | 'all' | null
 ): Promise<NotehubFetchResponse> {
-  const tagFilter = tag ? { tag } : {};
+  const tagFilter = tag && tag !== 'all' ? { tag } : {};
   const res = await NOTEHUB_API.get<NotehubFetchResponse>("/notes", {
     params: {
       search: query,

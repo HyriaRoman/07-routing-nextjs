@@ -16,19 +16,19 @@ import Loader from "@/components/Loader/Loader";
 import ErrorMessage from "@/components/ErrorMessage/ErrorMessage";
 
 import css from "./Notes.module.css";
-import { useParams } from "next/navigation";
 
 interface NotesResponse {
   notes: Note[];
   totalPages: number;
 }
 
-export default function Notes() {
-  const { slug } = useParams<{ slug: string[] }>();
+interface NotesClientProps {
+  tag: NoteTag | 'all';
+}
+
+export default function NotesClient({ tag }: NotesClientProps) {
   const [query, setQuery] = useState<string>("");
   const [page, setCurrentPage] = useState<number>(1);
-
-  const tag = slug[0] === 'all' ? null : slug[0] as NoteTag;
 
   const { data, isLoading, isError } = useQuery<NotesResponse>({
     queryKey: ["notes", query, page, tag],

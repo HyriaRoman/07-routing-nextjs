@@ -5,7 +5,7 @@ import {
 } from "@tanstack/react-query";
 
 import { fetchNotes } from "@/lib/api";
-import Notes from "./Notes.client";
+import NotesClient from "./Notes.client";
 import { NoteTag } from "@/types/note";
 
 interface PageProps {
@@ -16,7 +16,7 @@ export default async function Page({ params }: PageProps) {
   const queryClient = new QueryClient();
   const { slug } = await params;
 
-  const tag = slug[0] === "all" ? null : slug[0] as NoteTag;
+  const tag = slug[0] as NoteTag;
 
   await queryClient.prefetchQuery({
     queryKey: ["notes", "", 1, tag],
@@ -27,7 +27,7 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <Notes />
+      <NotesClient tag={tag} />
     </HydrationBoundary>
   );
 }
