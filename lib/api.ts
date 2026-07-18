@@ -1,6 +1,6 @@
 import axios from "axios";
 
-import type { Note, NewNote, NoteId } from "@/types/note.ts";
+import type { Note, NewNote, NoteId, NoteTag } from "@/types/note.ts";
 
 const NOTEHUB_API = axios.create({
   baseURL: "https://notehub-public.goit.study/api/",
@@ -20,11 +20,14 @@ interface NotehubFetchResponse {
 export async function fetchNotes(
   query: string,
   page: number,
+  tag?: NoteTag | null
 ): Promise<NotehubFetchResponse> {
+  const tagFilter = tag ? { tag } : {};
   const res = await NOTEHUB_API.get<NotehubFetchResponse>("/notes", {
     params: {
       search: query,
       page,
+      ...tagFilter,
     },
   });
   return res.data;
