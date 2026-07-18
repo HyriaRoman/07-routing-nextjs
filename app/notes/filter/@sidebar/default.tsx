@@ -13,7 +13,7 @@ export default function SidebarDefault() {
       </li>
       <li className={css.menuItem}>
         {tags.map(tag =>
-          <a href={`/notes/filter/${tag}`} className={css.menuLink}>
+          <a href={`/notes/filter/${tag}`} className={css.menuLink} key={tag}>
             {tag}
           </a>
         )}
