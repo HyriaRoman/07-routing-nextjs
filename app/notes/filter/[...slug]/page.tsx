@@ -6,14 +6,22 @@ import {
 
 import { fetchNotes } from "@/lib/api";
 import Notes from "./Notes.client";
+import { NoteTag } from "@/types/note";
 
-export default async function Page() {
+interface PageProps {
+  params: Promise<{ slug: string[] }>;
+}
+
+export default async function Page({ params }: PageProps) {
   const queryClient = new QueryClient();
+  const { slug } = await params;
+
+  const tag = slug[0] === "all" ? null : slug[0] as NoteTag;
 
   await queryClient.prefetchQuery({
-    queryKey: ["notes", "", 1],
+    queryKey: ["notes", "", 1, tag],
     queryFn: async () => {
-      return await fetchNotes("", 1);
+      return await fetchNotes("", 1, tag);
     },
   });
 
