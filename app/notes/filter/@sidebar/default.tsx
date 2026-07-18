@@ -11,13 +11,13 @@ export default function SidebarDefault() {
           All notes
         </a>
       </li>
-      <li className={css.menuItem}>
-        {tags.map(tag =>
-          <a href={`/notes/filter/${tag}`} className={css.menuLink} key={tag}>
+      {tags.map(tag =>
+        <li className={css.menuItem} key={tag}>
+          <a href={`/notes/filter/${tag}`} className={css.menuLink}>
             {tag}
           </a>
-        )}
-      </li>
+        </li>
+      )}
     </ul>
   );
 }
